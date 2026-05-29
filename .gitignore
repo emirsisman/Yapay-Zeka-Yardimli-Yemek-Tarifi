@@ -1,0 +1,11 @@
+# Güvenlik ve API Anahtarları
+.streamlit/secrets.toml
+.env
+
+# Python Ön Bellek Dosyaları
+__pycache__/
+*.pyc
+
+# Sanal Ortam (Eğer kullanıyorsan)
+venv/
+env/
