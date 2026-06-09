@@ -1,0 +1,54 @@
+[
+    {
+        "yemek_adi": "Pastırmalı Sucuklu Sebzeli Sote",
+        "kisa_aciklama": "Hızlı ve lezzetli bir öğün için ideal, tüm malzemelerin bir araya geldiği doyurucu bir sote.",
+        "hazirlama_suresi": "20 Dk",
+        "zorluk_derecesi": "Kolay",
+        "kullanilan_eldeki_malzemeler": [
+            "pastırma",
+            "sucuk",
+            "domates",
+            "biber",
+            "soğan"
+        ],
+        "eksik_temel_malzemeler": [
+            "Sıvı yağ",
+            "Tuz",
+            "Karabiber",
+            "Pul biber (isteğe bağlı)"
+        ],
+        "hazirlanisi": [
+            "1. Soğanları piyazlık doğrayıp sıvı yağda pembeleşinceye kadar kavurun.",
+            "2. Biberleri jülyen doğrayıp soğanlara ekleyin ve yumuşayana kadar kavurun.",
+            "3. Sucukları dilimleyip tavaya ekleyin ve rengi dönene kadar pişirin.",
+            "4. Domatesleri küp küp doğrayıp karışıma ekleyin, suyunu salıp çekene kadar pişirin.",
+            "5. Son olarak pastırmaları ekleyin, birkaç dakika daha kavurup tuz, karabiber ve pul biber ile tatlandırın."
+        ],
+        "sefin_onerisi": "Yanında taze ekmekle servis ederek lezzetini tamamlayabilirsin. İsteğe bağlı olarak üzerine taze kekik serpebilirsin."
+    },
+    {
+        "yemek_adi": "Tavuklu Biberli Soğanlı Sote",
+        "kisa_aciklama": "Hızlı ve lezzetli bir öğün için ideal, sebzelerle zenginleştirilmiş doyurucu bir tavuk sote.",
+        "hazirlama_suresi": "25 Dk",
+        "zorluk_derecesi": "Kolay",
+        "kullanilan_eldeki_malzemeler": [
+            "tavuk",
+            "biber",
+            "soğan"
+        ],
+        "eksik_temel_malzemeler": [
+            "Sıvı yağ",
+            "Tuz",
+            "Karabiber",
+            "Pul biber"
+        ],
+        "hazirlanisi": [
+            "Adım 1: Tavuğu kuşbaşı doğrayın. Biberleri ve soğanı jülyen veya küp küp doğrayın.",
+            "Adım 2: Geniş bir tavada sıvı yağı ısıtın. Tavukları ekleyip suyunu salıp çekene kadar kavurun.",
+            "Adım 3: Soğanları ekleyip pembeleşinceye kadar kavurun.",
+            "Adım 4: Biberleri ekleyip yumuşayana kadar kavurmaya devam edin.",
+            "Adım 5: Tuz, karabiber ve pul biber ile tatlandırın. Sıcak servis yapın."
+        ],
+        "sefin_onerisi": "Daha önce favorilerinize eklediğiniz Pastırmalı Sucuklu Sebzeli Sote'ye benzer şekilde, bu tavuk sote de sebzelerle harmanlanmış lezzetli bir ana yemek alternatifi olacak. Yanında pilav veya bulgur pilavı ile harika gider."
+    }
+]

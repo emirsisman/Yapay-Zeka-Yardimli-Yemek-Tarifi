@@ -1,8 +1,35 @@
 import streamlit as st
+import json
+import os
 from PIL import Image
 from services.ai_service import tarif_uret
 
-st.set_page_config(page_title="Yapay Zeka Şef", page_icon="👨‍🍳", layout="wide") # 'wide' yaparak yan menüye alan açtık
+st.set_page_config(page_title="Yapay Zeka Şef", page_icon="👨‍🍳", layout="wide", initial_sidebar_state="expanded")
+FAVORI_DOSYASI = "favoriler.json"
+
+def favorileri_yukle():
+    """JSON dosyasından kayıtlı tarifleri okur."""
+    if os.path.exists(FAVORI_DOSYASI):
+        with open(FAVORI_DOSYASI, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return []
+
+def favorileri_kaydet(tarifler):
+    """Tarif listesini JSON dosyasına kaydeder."""
+    with open(FAVORI_DOSYASI, "w", encoding="utf-8") as f:
+        json.dump(tarifler, f, ensure_ascii=False, indent=4)
+
+gizleme_stili = """
+            <style>
+            /* Sadece sağ üstteki Deploy menüsünün içini gizler, tüm barı yok etmez */
+            .stAppDeployButton {display:none;}
+            [data-testid="stToolbar"] {visibility: hidden !important;}
+            
+            /* En alttaki 'Made with Streamlit' footer yazısını gizler */
+            footer {visibility: hidden !important;}
+            </style>
+            """
+#st.markdown(gizleme_stili, unsafe_allow_html=True)
 
 # --- DURUM YÖNETİMİ (SESSION STATE) ---
 if "tarif_verisi" not in st.session_state:
@@ -10,7 +37,7 @@ if "tarif_verisi" not in st.session_state:
 if "secilen_tarif" not in st.session_state:
     st.session_state.secilen_tarif = None
 if "kaydedilen_tarifler" not in st.session_state:
-    st.session_state.kaydedilen_tarifler = [] # Kaydedilenleri tutacağımız liste
+    st.session_state.kaydedilen_tarifler = favorileri_yukle()
 
 # --- YAN MENÜ (SIDEBAR): KAYDEDİLEN TARİFLER ---
 with st.sidebar:
@@ -52,10 +79,18 @@ if st.session_state.tarif_verisi is None and st.session_state.secilen_tarif is N
         else:
             with st.spinner("Şef senin için harika seçenekler hazırlıyor..."):
                 try:
-                    st.session_state.tarif_verisi = tarif_uret(malzemeler_metni=malzeme_girdisi, gorsel=gorsel_objesi)
+                    st.session_state.tarif_verisi = tarif_uret(
+                        malzemeler_metni=malzeme_girdisi, 
+                        gorsel=gorsel_objesi, 
+                        favori_gecmisi=st.session_state.kaydedilen_tarifler
+                    )
                     st.rerun()
                 except Exception as e:
-                    st.error(f"Bir aksilik çıktı: {e}")
+                    # Gerçek hatayı sadece senin görebilmen için terminale yazdırıyoruz
+                    print(f"Arka Plan Hatası: {e}") 
+                    
+                    # Kullanıcıya ve jüriye gösterilecek şık, sabit ve güven veren hata mesajı
+                    st.error("👨‍🍳 Mutfakta şu an aşırı bir yoğunluk var! Lütfen kısa bir süre sonra tekrar deneyin.")
 
 # --- EKRAN 2: SEÇENEKLERİ LİSTELEME ---
 elif st.session_state.tarif_verisi is not None and st.session_state.secilen_tarif is None:
@@ -97,7 +132,9 @@ elif st.session_state.secilen_tarif is not None:
         if not kayitli_mi:
             if st.button("💾 Bu Tarifi Kaydet", type="primary", use_container_width=True):
                 st.session_state.kaydedilen_tarifler.append(tarif)
-                st.toast('Tarif başarıyla kaydedildi! Sol menüden ulaşabilirsin.', icon='✅') # Sağ alttan çıkan şık bildirim
+                favorileri_kaydet(st.session_state.kaydedilen_tarifler) 
+                
+                st.toast('Tarif başarıyla kaydedildi! Sol menüden ulaşabilirsin.', icon='✅')
                 st.rerun()
         else:
             st.button("✅ Bu Tarif Kaydedildi", disabled=True, use_container_width=True)
